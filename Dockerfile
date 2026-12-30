@@ -1,4 +1,4 @@
-ARG RCLONE_VERSION=1.75.2
+ARG RCLONE_VERSION=1.76.1
 FROM rclone/rclone:${RCLONE_VERSION}
 
 ARG BUILD_DATE
@@ -19,7 +19,7 @@ ENV TZ="Europe/Amsterdam"
 RUN \
   echo "**** install runtime packages ****" && \
   apk add --no-cache \
-    curl=8.22.0-r0 \
+    curl=8.24.0-r0 \
     dcron=4.6-r0 && \
   echo "**** cleanup ****" && \
   rm -rf /tmp/*
