@@ -37,7 +37,7 @@ jobs:
         run: |
           docker run --rm ${{ env.IMAGE }}:ci | grep -F "rclone v${{ steps.rclone_version.outputs.version }}"
 
-      # master pushes :edge; every other branch gets its own (sanitized)
+      # main pushes :edge; every other branch gets its own (sanitized)
       # branch-name tag, e.g. "modernize-image" -> :modernize-image. A tag
       # push (release.yml's trigger) matches neither rule below, so `tags`
       # comes out empty and the push steps are skipped for that case.

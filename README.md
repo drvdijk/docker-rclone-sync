@@ -48,7 +48,7 @@ A failed ping (network error, healthchecks.io unreachable, etc.) is only logged 
 All output goes to the container's stdout/stderr, so `docker logs` (or `docker logs -f` to follow) shows everything, both for a one-off run and for cron-triggered runs. There's no log file growing inside the container. Every line is prefixed with a timestamp, same as before.
 
 ## Image tags
-- `:edge` — built from the latest commit on `master`. Not meant for production use, but handy for testing a fix before a release.
+- `:edge` — built from the latest commit on `main`. Not meant for production use, but handy for testing a fix before a release.
 - `:<branch-name>` — every push to any other branch is also built and pushed, tagged with that branch's own (Docker-sanitized) name, e.g. pushing to `modernize-image` produces `:modernize-image`. Handy for testing a branch as a real image tag without touching `:edge`. Tags are computed with [`docker/metadata-action`](https://github.com/docker/metadata-action), which takes care of sanitizing the branch name (slashes, uppercase, etc.) into something Docker accepts as a tag.
 - `:latest` and `:X.Y.Z` — built from a published GitHub release tagged `vX.Y.Z`.
 - The version number tracks the rclone version the image is built on (see `ARG RCLONE_VERSION` in the `Dockerfile`). If the image or scripts change without an rclone bump, the version gets a `-N` suffix (e.g. `1.75.2-1`, `1.75.2-2`), reset back to no suffix on the next rclone bump.
@@ -60,7 +60,7 @@ All output goes to the container's stdout/stderr, so `docker logs` (or `docker l
    docker run --rm --entrypoint sh rclone/rclone:<new-version> -c "apk update >/dev/null; apk info curl dcron"
    ```
    Update the `curl=`/`dcron=` pins in the `Dockerfile` to whatever that prints.
-3. Merge to `master` (CI pushes `:edge`).
+3. Merge to `main` (CI pushes `:edge`).
 4. Tag the release commit `vX.Y.Z` and publish a GitHub release for that tag — CI then builds and pushes `:X.Y.Z` and `:latest`.
 
 It's based on the official [`rclone/rclone`](https://hub.docker.com/r/rclone/rclone) Alpine image. For shell access while the container is running, `docker exec -it rclone /bin/sh`.
